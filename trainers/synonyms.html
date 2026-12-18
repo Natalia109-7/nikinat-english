@@ -7,32 +7,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
        :root {
-  --lavender: #e8dff5;     /* Верните светлый фон */
-  --peach: #fce4d6;        /* Верните светлый фон */
-  --mint: #d4f1e8;         /* Верните светлый фон */
-  --rose: #f7d6e0;         /* Верните светлый фон */
-  --cream: #fdf6f0;        /* Оставьте как есть */
-  --deep: #000000;         /* Черный для заголовков */
-  --soft: #333333;         /* Темно-серый для акцентов */
-  --text: #000000;         /* Черный для основного текста */
-  --text-light: #444444;   /* Темно-серый для второстепенного текста */
-  --success: #2d7a4f;      /* Темно-зеленый */
-  --danger: #c97b84;       /* Оставьте как есть */
-  --warning: #d4a574;      /* Оставьте как есть */
-  --shadow: 0 10px 40px rgba(0,0,0,0.15);  /* Черная тень */
-}
+            --bg-page: #ffffff;        /* Белый фон страницы */
+            --bg-block: #f9f9f9;       /* Очень светло-серый для блоков */
+            --border-color: #000000;   /* Черные границы */
+            --text-main: #000000;      /* Черный текст */
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg);
+            background-color: var(--bg-page);
             color: var(--text-main);
             line-height: 1.6;
         }
 
+        /* Шапка с нижней границей */
         .header {
-            background: var(--card-bg);
-            border-bottom: 1px solid var(--border);
+            background: #fff;
+            border-bottom: 2px solid var(--border-color);
             padding: 20px 40px;
             display: flex;
             justify-content: space-between;
@@ -44,21 +37,22 @@
         .logo { 
             font-family: 'Cormorant Garamond', serif;
             font-size: 28px; 
-            font-weight: 600; 
-            color: var(--primary);
-            font-style: italic;
+            font-weight: 700; 
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
-        .logo span { color: var(--text-main); font-style: normal; }
-        .user-info { font-size: 14px; color: var(--text-sec); }
+        .user-info { font-size: 14px; color: var(--text-main); font-weight: 500; }
 
         .container {
             display: flex;
             max-width: 1400px;
             margin: 30px auto;
-            gap: 30px;
+            gap: 0; /* Убираем отступы, так как используем границы */
             padding: 0 20px;
         }
 
+        /* Боковая панель */
         .sidebar {
             width: 320px;
             flex-shrink: 0;
@@ -66,269 +60,265 @@
             overflow-y: auto;
             position: sticky;
             top: 100px;
+            border-right: 1px solid var(--border-color); /* Граница справа */
+            padding-right: 20px;
+            margin-right: 20px;
         }
+        
         .sidebar-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 2px 8px rgba(139, 122, 158, 0.08);
+            background: var(--bg-page);
+            border: 1px solid var(--border-color);
+            padding: 20px;
             margin-bottom: 20px;
-            border: 1px solid var(--border);
         }
+        
         .sidebar-title {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 16px;
-            letter-spacing: 0.5px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            text-transform: uppercase;
         }
+
         .progress-bar-bg {
-            height: 6px;
-            background: var(--primary-light);
-            border-radius: 3px;
-            overflow: hidden;
+            height: 10px;
+            background: #fff;
+            border: 1px solid var(--border-color);
             margin-bottom: 8px;
         }
         .progress-bar-fill {
             height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
+            background: #000; /* Черная полоса прогресса */
             width: 0%;
             transition: width 0.5s ease;
         }
-        .progress-text { font-size: 13px; color: var(--text-sec); }
+        .progress-text { font-size: 12px; color: var(--text-main); font-weight: 600; }
         
         .topic-list { list-style: none; }
         .topic-item {
-            padding: 12px 16px;
-            border-radius: 10px;
+            padding: 10px;
+            border: 1px solid transparent;
             font-size: 13px;
             cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             color: var(--text-main);
+            font-weight: 500;
         }
-        .topic-item:hover { background: var(--primary-light); }
+        .topic-item:hover { 
+            background: #eee; 
+            border: 1px solid var(--border-color);
+        }
         .topic-item.active { 
-            background: var(--primary); 
-            color: white; 
-            font-weight: 500; 
+            background: #000; 
+            color: #fff; 
+            border: 1px solid #000;
         }
-        .topic-item.completed { color: var(--success); }
-        .topic-item.completed::after { content: "✓"; font-weight: 600; }
+        .topic-item.completed { 
+            color: #000; 
+            font-weight: 700;
+            text-decoration: underline;
+        }
 
+        /* Основной контент */
         .main-content {
             flex: 1;
-            background: var(--card-bg);
-            border-radius: 16px;
+            background: var(--bg-page);
+            border: 1px solid var(--border-color);
             padding: 40px;
-            box-shadow: 0 2px 8px rgba(139, 122, 158, 0.08);
             min-height: 600px;
-            border: 1px solid var(--border);
         }
 
+        /* Блок теории */
         .theory-box {
-            background: linear-gradient(135deg, var(--primary-light) 0%, #f5f0f8 100%);
-            border-left: 4px solid var(--primary);
-            border-radius: 12px;
-            padding: 28px;
-            margin-bottom: 32px;
+            background: var(--bg-block);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            margin-bottom: 30px;
         }
         .theory-title {
             font-family: 'Cormorant Garamond', serif;
             font-size: 24px;
-            font-weight: 600;
-            color: var(--primary);
+            font-weight: 700;
+            color: var(--text-main);
             margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
         }
         .words-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 16px;
-            margin-top: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
         }
         .word-item {
-            background: white;
-            padding: 16px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
+            background: #fff;
+            padding: 10px;
+            border: 1px solid var(--border-color);
         }
         .word-en {
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 6px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
             font-size: 15px;
         }
         .word-ru {
-            color: var(--text-sec);
-            font-size: 14px;
-            line-height: 1.5;
+            color: var(--text-main);
+            font-size: 13px;
         }
 
+        /* Вопросы */
         .question-header {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 24px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
         }
         .question-tag {
-            background: var(--primary-light);
-            color: var(--primary);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 500;
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
         }
-        .question-counter { font-size: 14px; color: var(--text-sec); }
+        .question-counter { font-size: 14px; font-weight: 600; }
 
         .question-text {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 24px;
-            color: var(--primary);
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-main);
         }
         
         .context-sentence {
             font-size: 18px;
-            background: var(--bg);
+            background: #fff;
             padding: 20px;
-            border-left: 4px solid var(--accent);
-            border-radius: 0 8px 8px 0;
-            margin-bottom: 24px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
             font-style: italic;
             color: var(--text-main);
         }
         .blank { 
-            color: var(--primary); 
-            font-weight: 600; 
-            border-bottom: 2px dashed var(--primary);
-            padding: 0 4px;
+            color: var(--text-main); 
+            font-weight: 900; 
+            text-decoration: underline;
+            padding: 0 5px;
         }
 
+        /* Кнопки ответов */
         .options-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 24px;
+            gap: 10px;
+            margin-bottom: 25px;
         }
         .option-btn {
-            padding: 18px;
-            border: 2px solid var(--border);
-            border-radius: 10px;
-            background: white;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            background: #fff;
             cursor: pointer;
             font-size: 15px;
             text-align: left;
-            transition: all 0.3s;
             font-family: inherit;
             color: var(--text-main);
+            font-weight: 500;
         }
         .option-btn:hover:not(:disabled) {
-            border-color: var(--primary);
-            background: var(--primary-light);
+            background: #000;
+            color: #fff;
         }
+        /* Стили для правильного/неправильного ответа (черно-белые) */
         .option-btn.correct {
-            border-color: var(--success);
-            background: #e8f0e8;
-            color: #5a7a5a;
-            font-weight: 600;
+            border: 2px solid #000;
+            background: #eee;
+            font-weight: 700;
         }
         .option-btn.wrong {
-            border-color: var(--error);
-            background: #f0e8e8;
-            color: #7a5a5a;
+            border: 1px dashed #000;
+            opacity: 0.6;
         }
-        .option-btn:disabled { cursor: not-allowed; opacity: 0.7; }
+        .option-btn:disabled { cursor: default; }
 
+        /* Пояснение */
         .explanation-box {
             display: none;
-            background: linear-gradient(135deg, #fff9f0 0%, #fff5f0 100%);
-            border: 1px solid #f5e5d5;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 24px;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-left: 5px solid #000;
+            padding: 15px;
+            margin-bottom: 25px;
             font-size: 15px;
-            line-height: 1.6;
         }
         .explanation-box.show { display: block; }
-        .explanation-box strong { color: var(--primary); }
+        .explanation-box strong { text-decoration: underline; }
 
+        /* Кнопка далее */
         .btn-next {
             display: none;
             width: 100%;
-            padding: 18px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: white;
-            border: none;
-            border-radius: 10px;
+            padding: 15px;
+            background: #000;
+            color: #fff;
+            border: 1px solid #000;
             font-size: 16px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s;
+            text-transform: uppercase;
             font-family: inherit;
-            box-shadow: 0 4px 12px rgba(139, 122, 158, 0.25);
         }
         .btn-next:hover { 
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(139, 122, 158, 0.3);
+            background: #fff;
+            color: #000;
         }
         .btn-next.show { display: block; }
 
+        /* Экран результатов */
         .results-screen { 
             text-align: center; 
-            padding: 60px 40px;
-            background: linear-gradient(135deg, var(--primary-light) 0%, #f5f0f8 100%);
-            border-radius: 16px;
+            padding: 50px;
+            border: 2px solid #000;
         }
         .results-icon { 
+            font-size: 50px;
+            margin-bottom: 20px;
+            border: 2px solid #000;
             width: 80px;
             height: 80px;
-            margin: 0 auto 24px;
-            background: linear-gradient(135deg, var(--success), #b8d4c5);
+            line-height: 75px;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 40px;
-            color: white;
+            display: inline-block;
+            font-weight: bold;
         }
         .results-score { 
             font-family: 'Cormorant Garamond', serif;
             font-size: 32px; 
-            font-weight: 600; 
-            color: var(--primary);
-            margin-bottom: 16px;
-        }
-        .results-text {
-            color: var(--text-sec);
-            margin-bottom: 32px;
-            font-size: 16px;
+            font-weight: 700; 
+            margin-bottom: 15px;
+            text-transform: uppercase;
         }
         
         @media (max-width: 768px) {
             .container { flex-direction: column; }
-            .sidebar { width: 100%; max-height: none; position: static; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #000; padding-right: 0; margin-right: 0; margin-bottom: 20px; max-height: 300px; }
             .options-grid { grid-template-columns: 1fr; }
-            .main-content { padding: 24px; }
-            .words-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
     <header class="header">
-        <div class="logo">English <span>Vocabulary</span></div>
+        <div class="logo">English Vocabulary</div>
         <div class="user-info">Тренажёр синонимов и паронимов — 96 тем</div>
     </header>
 
     <div class="container">
         <aside class="sidebar">
             <div class="sidebar-card">
-                <div class="sidebar-title">Прогресс обучения</div>
+                <div class="sidebar-title">Прогресс</div>
                 <div class="progress-bar-bg">
                     <div class="progress-bar-fill" id="globalProgress"></div>
                 </div>
@@ -336,7 +326,7 @@
             </div>
             
             <div class="sidebar-card">
-                <div class="sidebar-title">Темы для изучения</div>
+                <div class="sidebar-title">Темы</div>
                 <ul class="topic-list" id="topicList"></ul>
             </div>
         </aside>
