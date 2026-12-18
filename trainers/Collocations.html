@@ -7,22 +7,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-  --lavender: #e8dff5;     /* Верните светлый фон */
-  --peach: #fce4d6;        /* Верните светлый фон */
-  --mint: #d4f1e8;         /* Верните светлый фон */
-  --rose: #f7d6e0;         /* Верните светлый фон */
-  --cream: #fdf6f0;        /* Оставьте как есть */
-  --deep: #000000;         /* Черный для заголовков */
-  --soft: #333333;         /* Темно-серый для акцентов */
-  --text: #000000;         /* Черный для основного текста */
-  --text-light: #444444;   /* Темно-серый для второстепенного текста */
-  --success: #2d7a4f;      /* Темно-зеленый */
-  --danger: #c97b84;       /* Оставьте как есть */
-  --warning: #d4a574;      /* Оставьте как есть */
-  --shadow: 0 10px 40px rgba(0,0,0,0.15);  /* Черная тень */
-}
+            --lavender: #e8dff5;
+            --peach: #fce4d6;
+            --mint: #d4f1e8;
+            --rose: #f7d6e0;
+            --cream: #fdf6f0;
+            --deep: #000000;
+            --soft: #333333;
+            --text: #000000;
+            --text-light: #444444;
+            --success: #2d7a4f;
+            --danger: #c97b84;
+            --warning: #d4a574;
+            --shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; color: black; }
 
         body {
             font-family: 'Montserrat', sans-serif;
@@ -30,7 +30,6 @@
             background-attachment: fixed;
             min-height: 100vh;
             padding: 20px;
-            color: var(--text);
             overflow-x: hidden;
         }
 
@@ -71,10 +70,9 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 22px;
             font-weight: 600;
-            color: var(--deep);
             letter-spacing: 1px;
         }
-        .logo span { color: var(--soft); font-style: italic; }
+        .logo span { font-style: italic; }
 
         .back-btn {
             padding: 10px 22px;
@@ -110,12 +108,11 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 2.8em;
             font-weight: 500;
-            color: var(--deep);
             margin-bottom: 10px;
             letter-spacing: 0.5px;
         }
 
-        header p { color: var(--soft); font-size: 1.05em; font-style: italic; }
+        header p { font-size: 1.05em; font-style: italic; }
 
         .stats {
             display: flex;
@@ -144,7 +141,6 @@
 
         .stat-label {
             font-size: 0.75em;
-            color: var(--text-light);
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-bottom: 4px;
@@ -154,7 +150,6 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.8em;
             font-weight: 600;
-            color: var(--deep);
         }
 
         .card {
@@ -183,7 +178,6 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.8em;
             font-weight: 500;
-            color: var(--deep);
             margin-bottom: 12px;
             line-height: 1.4;
             display: flex;
@@ -193,7 +187,6 @@
         }
 
         .hint {
-            color: var(--text-light);
             font-size: 0.95em;
             margin-bottom: 25px;
             font-style: italic;
@@ -213,7 +206,6 @@
             border: 2px solid var(--lavender);
             border-radius: 18px;
             background: rgba(255,255,255,0.8);
-            color: var(--text);
             transition: all 0.3s;
         }
         input[type="text"]:focus {
@@ -260,7 +252,6 @@
 
         .btn-secondary {
             background: rgba(255,255,255,0.7);
-            color: var(--deep);
             border: 1px solid var(--lavender);
         }
         .btn-secondary:hover {
@@ -270,7 +261,6 @@
 
         .btn-speak {
             background: linear-gradient(135deg, var(--peach), var(--rose));
-            color: var(--deep);
             padding: 8px 16px;
             font-size: 0.9em;
             border: none;
@@ -327,7 +317,6 @@
             font-weight: 600;
             font-size: 1.3em;
             margin-top: 10px;
-            color: var(--deep);
             display: flex;
             align-items: center;
             gap: 12px;
@@ -366,7 +355,6 @@
             border: 2px solid var(--lavender);
             border-radius: 18px;
             background: rgba(255,255,255,0.8);
-            color: var(--text);
             cursor: pointer;
             transition: all 0.3s;
         }
@@ -410,7 +398,6 @@
             border: 2px solid var(--lavender);
             border-radius: 18px;
             background: rgba(255,255,255,0.8);
-            color: var(--text);
             transition: all 0.3s;
         }
         .search-box input:focus {
@@ -433,6 +420,7 @@
             border-collapse: separate;
             border-spacing: 0;
             font-size: 0.9em;
+            border: 1px solid #ddd;
         }
 
         .vocabulary-table thead {
@@ -450,6 +438,7 @@
             font-size: 0.85em;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            border: 1px solid #555;
         }
 
         .vocabulary-table th:first-child { border-radius: 15px 0 0 0; }
@@ -467,7 +456,7 @@
 
         .vocabulary-table td {
             padding: 12px;
-            border-bottom: 1px solid rgba(232,223,245,0.3);
+            border: 1px solid #ddd;
             vertical-align: top;
         }
 
@@ -478,7 +467,6 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.1em;
             font-weight: 600;
-            color: var(--deep);
         }
 
         .vocabulary-table .en-word {
@@ -493,21 +481,18 @@
             display: inline-block;
             padding: 4px 10px;
             background: var(--lavender);
-            color: var(--deep);
             border-radius: 12px;
             font-size: 0.85em;
             font-weight: 500;
         }
 
         .vocabulary-table .hint-text {
-            color: var(--text-light);
             font-size: 0.9em;
             font-style: italic;
         }
 
         .toggle-table-btn {
             background: linear-gradient(135deg, var(--mint), var(--lavender));
-            color: var(--deep);
             font-weight: 600;
             padding: 14px 28px;
             box-shadow: 0 6px 20px rgba(212,241,232,0.3);
@@ -596,7 +581,6 @@
 
         .settings-row label {
             font-size: 0.9em;
-            color: var(--text);
             min-width: 150px;
         }
 
@@ -614,7 +598,6 @@
             border: 2px solid var(--lavender);
             border-radius: 15px;
             background: rgba(255,255,255,0.8);
-            color: var(--text);
             cursor: pointer;
         }
 
@@ -627,7 +610,6 @@
 
         .settings-toggle {
             background: linear-gradient(135deg, var(--warning), var(--peach));
-            color: var(--deep);
             font-weight: 500;
             padding: 10px 20px;
             font-size: 0.9em;
@@ -635,7 +617,6 @@
 
         .speed-value {
             font-weight: 600;
-            color: var(--deep);
             min-width: 40px;
             text-align: center;
         }
@@ -764,7 +745,7 @@
             <div class="settings-row">
                 <label>🔁 Автоозвучка:</label>
                 <input type="checkbox" id="autoSpeak" checked>
-                <span style="font-size: 0.9em; color: var(--text-light);">Озвучивать правильный ответ автоматически</span>
+                <span style="font-size: 0.9em;">Озвучивать правильный ответ автоматически</span>
             </div>
         </div>
 
@@ -1084,7 +1065,7 @@
             document.getElementById('answerInput').value = '';
             document.getElementById('answerInput').className = '';
         } else {
-            document.getElementById('questionText').innerHTML = `${q.question}<br><span style="font-size: 0.65em; color: var(--soft); font-style: italic; margin-top: 10px; display: block; font-family: 'Montserrat', sans-serif; font-weight: 400;">(${q.ru})</span> <button class="btn-speak" onclick="speak(\`${q.question.replace(/`/g, "'")}\`, this)">🔊</button>`;
+            document.getElementById('questionText').innerHTML = `${q.question}<br><span style="font-size: 0.65em; font-style: italic; margin-top: 10px; display: block; font-family: 'Montserrat', sans-serif; font-weight: 400;">(${q.ru})</span> <button class="btn-speak" onclick="speak(\`${q.question.replace(/`/g, "'")}\`, this)">🔊</button>`;
             inputArea.style.display = 'none';
             quizArea.style.display = 'flex';
             renderQuizOptions(q.options, q.correctIndex);
