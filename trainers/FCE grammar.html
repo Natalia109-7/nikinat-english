@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grammar & Usage Trainer for FCE - Полный тренажёр</title>
 <style>
+  :root {
+    --lavender: #e8dff5;
+    --peach: #fce4d6;
+    --mint: #d4f1e8;
+    --rose: #f7d6e0;
+    --cream: #fdf6f0;
+    --deep: #000000;
+    --soft: #333333;
+    --text: #000000;
+    --text-light: #444444;
+    --success: #2d7a4f;
+    --danger: #c97b84;
+    --warning: #d4a574;
+    --shadow: 0 10px 40px rgba(0,0,0,0.15);
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   
   body {
@@ -12,7 +28,7 @@
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
     padding: 20px;
-    color: #333;
+    color: var(--text);
   }
   
   .container {
@@ -31,8 +47,16 @@
     text-align: center;
   }
   
-  header h1 { font-size: 28px; margin-bottom: 6px; }
-  header p { opacity: 0.85; font-size: 14px; }
+  header h1 { 
+    font-size: 28px; 
+    margin-bottom: 6px; 
+    color: #ffffff;
+  }
+  header p { 
+    opacity: 0.85; 
+    font-size: 14px; 
+    color: #e0e0e0;
+  }
   
   .stats-bar {
     display: flex;
@@ -52,12 +76,12 @@
   .stat-value {
     font-size: 22px;
     font-weight: bold;
-    color: #667eea;
+    color: #000000;
   }
   
   .stat-label {
     font-size: 11px;
-    color: #6c757d;
+    color: #444444;
     text-transform: uppercase;
     letter-spacing: 1px;
   }
@@ -81,7 +105,7 @@
     cursor: pointer;
     font-size: 13px;
     font-weight: 600;
-    color: #495057;
+    color: #000000;
     transition: all 0.2s;
     border: 2px solid transparent;
   }
@@ -105,12 +129,12 @@
   }
   
   .test-header h2 {
-    color: #2c3e50;
+    color: #000000;
     margin-bottom: 8px;
   }
   
   .test-header p {
-    color: #6c757d;
+    color: #444444;
     font-style: italic;
     font-size: 14px;
   }
@@ -127,6 +151,7 @@
     margin-bottom: 10px;
     line-height: 1.6;
     font-size: 15px;
+    color: #000000;
   }
   
   .question input[type="text"] {
@@ -136,6 +161,7 @@
     font-size: 14px;
     width: 200px;
     transition: border-color 0.2s;
+    color: #000000;
   }
   
   .question input[type="text"]:focus {
@@ -159,6 +185,7 @@
     border-radius: 6px;
     cursor: pointer;
     transition: all 0.2s;
+    color: #000000;
   }
   
   .option:hover { border-color: #667eea; background: #f0f3ff; }
@@ -178,6 +205,7 @@
     border-radius: 6px;
     font-size: 13px;
     display: none;
+    color: #000000;
   }
   
   .feedback.show { display: block; }
@@ -226,7 +254,11 @@
     margin-top: 20px;
   }
   
-  .result-panel h3 { font-size: 24px; margin-bottom: 15px; }
+  .result-panel h3 { 
+    font-size: 24px; 
+    margin-bottom: 15px; 
+    color: #ffffff;
+  }
   .score-circle {
     width: 120px;
     height: 120px;
@@ -239,6 +271,7 @@
     font-size: 32px;
     font-weight: bold;
     border: 4px solid #fff;
+    color: #ffffff;
   }
   
   .error-line {
@@ -249,6 +282,7 @@
     border-left: 4px solid #ffc107;
     font-family: 'Courier New', monospace;
     font-size: 14px;
+    color: #000000;
   }
   
   .error-line input {
@@ -257,6 +291,7 @@
     border-radius: 4px;
     width: 120px;
     font-family: 'Courier New', monospace;
+    color: #000000;
   }
   
   .transform-input {
@@ -266,12 +301,13 @@
     border-radius: 6px;
     font-size: 14px;
     margin-top: 8px;
+    color: #000000;
   }
   
   .keyword {
     display: inline-block;
     background: #ffc107;
-    color: #212529;
+    color: #000000;
     padding: 4px 10px;
     border-radius: 4px;
     font-weight: bold;
@@ -291,6 +327,7 @@
     border-radius: 6px;
     font-weight: bold;
     font-family: 'Courier New', monospace;
+    color: #000000;
   }
   
   .section-info {
@@ -299,7 +336,7 @@
     border-radius: 8px;
     margin-bottom: 20px;
     font-size: 14px;
-    color: #495057;
+    color: #000000;
   }
   
   @media (max-width: 600px) {
